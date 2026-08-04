@@ -107,6 +107,7 @@ Quick overview of the flow:
 # 1. Provision infrastructure
 cd terraform
 terraform init
+terraform plan
 terraform apply
 
 # 2. Build and push the application image
@@ -132,9 +133,3 @@ git push origin main
 ## Monitoring
 
 The CloudWatch dashboard and alarms cover: ALB request volume and 5xx error rate, ECS CPU/memory utilization, unhealthy target count, and RDS free storage — with alerts routed through SNS.
-
----
-
-## License
-
-Add your preferred license here (e.g. MIT) before making this repository public, if it isn't already covered by your organization's default terms.
