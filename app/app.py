@@ -27,7 +27,7 @@ def get_connection():
 def health():
     # ALB target group hits this path - must return fast, no DB dependency,
     # so a slow/failing database doesn't take down healthy containers.
-    return jsonify(status="ok", time=datetime.now(timezone.utc).isoformat()), 200
+    return jsonify(status="ok", version="v2", time=datetime.now(timezone.utc).isoformat()), 200
 
 
 @app.route("/db-health")
