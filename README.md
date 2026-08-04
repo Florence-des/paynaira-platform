@@ -90,16 +90,13 @@ paynaira-platform/
 │   ├── requirements.txt
 │   └── Dockerfile
 ├── .github/workflows/
-│   └── deploy.yml            # CI/CD pipeline
-└── docs/
-    └── DEPLOYMENT.md          # Full step-by-step deployment runbook
+    └── deploy.yml            # CI/CD pipeline
+
 ```
 
 ---
 
 ## Getting Started
-
-Full step-by-step instructions — including AWS SSO/IAM setup, Terraform state backend configuration, first manual deploy, and wiring up GitHub Actions — are in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
 
 Quick overview of the flow:
 
