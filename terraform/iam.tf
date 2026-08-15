@@ -87,7 +87,7 @@ data "aws_iam_policy_document" "github_oidc_assume" {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       # LEARNING NOTE: replace with your actual GitHub org/repo
-      values = ["repo:Florence-des/paynaira-platform:*"]
+      values = ["repo:Descacio/paynaira-platform:*"]
     }
   }
 }
