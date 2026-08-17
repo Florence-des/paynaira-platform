@@ -86,8 +86,16 @@ data "aws_iam_policy_document" "github_oidc_assume" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      # LEARNING NOTE: replace with your actual GitHub org/repo
-      values = ["repo:Florence-des/paynaira-platform:*"]
+      # GitHub appends immutable owner/repo numeric IDs to the sub claim
+      # after a rename or transfer (repo:OWNER@ownerId/REPO@repoId:ref:...).
+      # Wildcards sit exactly where those IDs go so this keeps matching
+      # regardless of future renames/transfers, without being wide open.
+      values = ["repo:DESCASIO@*/paynaira-platform@*:ref:refs/heads/main"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:repository"
+      values   = ["DESCASIO/paynaira-platform"]
     }
   }
 }
