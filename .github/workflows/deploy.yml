@@ -47,12 +47,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
-      - name: Run tfsec policy scan
-        uses: aquasecurity/tfsec-action@v1.0.3
+
+      - name: Run Trivy policy scan (IaC misconfiguration)
+        uses: aquasecurity/trivy-action@0.24.0
         with:
-          working_directory: terraform
-          soft_fail: false
+          scan-type: config
+          scan-ref: terraform
+          exit-code: 1
+          severity: CRITICAL,HIGH
 
   deploy:
     needs: [build-and-test, policy-as-code]
