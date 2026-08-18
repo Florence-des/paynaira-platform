@@ -42,8 +42,20 @@ jobs:
         working-directory: ./app
         run: docker build -t ${{ env.ECR_REPOSITORY }}:ci-check .
 
+  policy-as-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Run tfsec policy scan
+        uses: aquasecurity/tfsec-action@v1.0.3
+        with:
+          working_directory: terraform
+          soft_fail: false
+
   deploy:
-    needs: build-and-test
+    needs: [build-and-test, policy-as-code]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
