@@ -33,7 +33,7 @@ resource "aws_db_instance" "postgres" {
   vpc_security_group_ids = [aws_security_group.rds.id]
   publicly_accessible    = false # never expose the DB directly to the internet
 
-  multi_az                = var.environment == "prod" ? true : false # HA for prod, cheaper single-AZ for dev
+  multi_az                = true # Multi-AZ enabled for all environments - payment data requires automatic failover
   backup_retention_period = 7
   backup_window            = "03:00-04:00"
   maintenance_window        = "mon:04:30-mon:05:30"
