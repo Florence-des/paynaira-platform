@@ -55,6 +55,7 @@ jobs:
           scan-ref: terraform
           exit-code: 1
           severity: CRITICAL,HIGH
+          trivyignores: .trivyignore
 
   deploy:
     needs: [build-and-test, policy-as-code]
