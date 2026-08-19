@@ -29,7 +29,7 @@ resource "aws_security_group" "alb" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  # trivy:ignore:aws-ec2-no-public-egress-sgr -- ALB needs outbound internet
+  # trivy:ignore:AWS-0104 -- ALB needs outbound internet
   # access to reach ECS targets and respond to clients; standard for a
   # public-facing load balancer.
   egress {
@@ -56,7 +56,7 @@ resource "aws_security_group" "ecs_tasks" {
     security_groups = [aws_security_group.alb.id]
   }
 
-  # trivy:ignore:aws-ec2-no-public-egress-sgr -- required for NAT-routed
+  # trivy:ignore:AWS-0104 -- required for NAT-routed
   # outbound traffic to ECR, Secrets Manager, and CloudWatch APIs; ECS tasks
   # have no public IP and reach these only via the NAT Gateway.
   egress {
@@ -83,7 +83,7 @@ resource "aws_security_group" "rds" {
     security_groups = [aws_security_group.ecs_tasks.id]
   }
 
-  # trivy:ignore:aws-ec2-no-public-egress-sgr -- RDS default egress; database
+  # trivy:ignore:AWS-0104 -- RDS default egress; database
   # does not initiate outbound internet connections in this application's
   # design, rule scoped for AWS default behavior compatibility.
   egress {

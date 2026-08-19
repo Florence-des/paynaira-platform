@@ -8,9 +8,11 @@
 #    saturation, and RDS free storage running low.
 ############################################
 
+#trivy:ignore:AWS-0136 -- accepted; AWS-managed default key in use.
+# Customer-managed KMS key tracked as a post-launch hardening item.
 resource "aws_sns_topic" "alerts" {
-  name = "${var.project_name}-alerts"
-  kms_master_key_id = "alias/aws/sns"
+  name               = "${var.project_name}-alerts"
+  kms_master_key_id  = "alias/aws/sns"
 }
 
 resource "aws_sns_topic_subscription" "email" {

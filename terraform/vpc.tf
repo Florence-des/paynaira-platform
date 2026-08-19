@@ -21,7 +21,7 @@ resource "aws_internet_gateway" "igw" {
   tags   = { Name = "${var.project_name}-igw" }
 }
 
-# trivy:ignore:aws-ec2-no-public-ip-subnet -- these are the designated public
+# trivy:ignore:AWS-0164 -- these are the designated public
 # subnets, housing only the ALB; ECS/RDS live in the separate private subnets
 # below with no public IP assignment.
 # 2 public subnets across 2 AZs for high availability

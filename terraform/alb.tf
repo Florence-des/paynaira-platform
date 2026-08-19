@@ -8,7 +8,7 @@
 # ones are drained out).
 ############################################
 
-# trivy:ignore:aws-elb-alb-not-public -- intentional; this is a public-facing
+# trivy:ignore:AWS-0053 -- intentional; this is a public-facing
 # application load balancer by design.
 resource "aws_lb" "app" {
   name               = "${var.project_name}-alb"
@@ -51,7 +51,7 @@ resource "aws_lb_target_group" "app" {
 # that requires a validated domain, this file ships with HTTP-only for
 # a quick first deploy. See README "Adding HTTPS" for the 443 listener
 # once you have a domain + ACM cert.
-# trivy:ignore:aws-elb-http-not-used -- HTTP listener accepted pending ACM/HTTPS
+# trivy:ignore:AWS-0054 -- HTTP listener accepted pending ACM/HTTPS
 # implementation; tracked as highest-priority recommendation in Expert Review.
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.app.arn
