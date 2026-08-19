@@ -1,0 +1,21 @@
+# Documented, accepted policy-as-code exceptions for PayNaira
+# See Expert Review and Solution Configuration Document for justification.
+
+# Public-facing ALB by design (internet-facing payments platform)
+AWS-0053
+
+# HTTP listener - HTTPS/ACM pending, tracked as top pre-production requirement
+AWS-0054
+
+# Unrestricted egress on ALB, ECS, and RDS security groups - required for
+# NAT-routed outbound traffic (ECR, Secrets Manager, CloudWatch) and public
+# ALB response traffic; ingress remains tightly scoped in all three groups
+AWS-0104
+
+# SNS topic uses AWS-managed key; customer-managed KMS key is a tracked
+# post-launch hardening item
+AWS-0136
+
+# Public subnets intentionally have public IPs - they house only the ALB;
+# ECS/RDS are in separate private subnets with no public IP assignment
+AWS-0164
